@@ -1,0 +1,13 @@
+.venv/
+.env
+.vscode/
+.idea/
+__pycache__/
+.ipynb_checkpoints/
+
+data/
+results/
+checkpoints/
+experiments/
+*.csv
+*.png
