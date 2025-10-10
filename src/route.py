@@ -1,22 +1,4 @@
-"""
-Dynamic Traffic Routing using ACO — Visual + Iteration Statistics
 
-Features added per user request:
-- Randomized SOURCE/TARGET and edge base costs each run (so routes differ every run)
-- Dynamic edge congestion simulation
-- Ant Colony Optimization (pheromone trails, evaporation, heuristic)
-- 3-panel live visualization:
-    * Left: network (red = congested, blue = current best path)
-    * Right-top: iteration statistics (text block)
-    * Right-bottom: best-cost evolution plot
-- Legend explaining colors and styles
-
-Run:
-    pip install networkx numpy matplotlib
-    python route_dynamic_visual_stats.py
-
-Tweak parameters under PARAMETERS
-"""
 
 import random
 import math
@@ -25,10 +7,10 @@ import networkx as nx
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-# -------------------------- PARAMETERS ----------------------------------
+# PARAMETERS
 NUM_NODES = 24
 AVG_DEGREE = 3
-SEED = None  # None => randomize every run (makes routes differ each run)
+SEED = None  #randomize every run (makes routes differ each run)
 
 # Problem (will randomize source/target each run)
 SOURCE = None
@@ -54,7 +36,7 @@ FIGSIZE = (16, 8)
 DRAW_EVERY = 1
 PAUSE_TIME = 0.05
 
-# -------------------------- UTILITIES ----------------------------------
+#  UTILITIES 
 
 def edge_key(u, v):
     return (min(u, v), max(u, v))
@@ -114,7 +96,7 @@ class DynamicNetwork:
     def get_edge_costs(self):
         return {e: st.current_cost() for e, st in self.edge_state.items()}
 
-# -------------------------- ACO ----------------------------------------
+# ACO
 
 class AntColonyOptimizer:
     def __init__(self, net: DynamicNetwork):
@@ -204,7 +186,7 @@ class AntColonyOptimizer:
             return None, float('inf')
         return path, self.path_cost(path)
 
-# -------------------------- RUN & VISUALIZATION -------------------------
+# RUN & VISUALIZATION
 
 def build_new_run():
     # optional seed to vary layout/weights each run
@@ -296,7 +278,7 @@ Total Edges: {len(net.edge_state)}
     legend_patches = [Patch(facecolor='#777777', edgecolor='k', label='Normal edge'), Patch(facecolor='red', label='Congested edge'), Patch(facecolor='blue', label='Best path'), Patch(facecolor='green', label='Source'), Patch(facecolor='orange', label='Target')]
     ax_net.legend(handles=legend_patches, loc='upper right')
 
-# -------------------------- MAIN ----------------------------------------
+#  MAIN
 
 def main():
     net, aco, pos = build_new_run()
